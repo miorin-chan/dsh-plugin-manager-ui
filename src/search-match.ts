@@ -38,7 +38,7 @@ const featureTerms = new Map<string, string>([
   ['@miorin/dsh-plugin-tab-order', '拖拽 页签顺序 标签页排序 reorder tabs'],
   ['@miorin/dsh-plugin-search', '查找子插件 搜索插件 筛选插件 插件检索 本地插件 卸载插件 uninstall'],
   ['@miorin/dsh-plugin-security-audit', '安全检查 更新风险 security review'],
-  ['@miorin/dsh-swipe-back', '右滑返回 返回手势'],
+  ['@miorin/dsh-mobile-swipe-back', '右滑返回 返回手势'],
   ['@miorin/dsh-ios-top-clearance', '刘海 状态栏 安全区 safe area'],
   ['@miorin/dsh-mobile-composer-focus', '禁止自动聚焦 取消自动聚焦 弹出键盘 软键盘 手机键盘 mobile keyboard autofocus'],
   ['@miorin/dsh-byo-service-hosts', '托管服务 终端 herdr wezterm tmux pm2'],
