@@ -45,6 +45,10 @@
     "./search-filters": {
       "types": "./dist/search-filters.d.ts",
       "default": "./dist/search-filters.js"
+    },
+    "./diagnostic": {
+      "types": "./dist/diagnostic.d.ts",
+      "default": "./dist/diagnostic.js"
     }
   },
   "files": [

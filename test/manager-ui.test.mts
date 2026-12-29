@@ -401,12 +401,12 @@ test('usePluginSwitches drives bundle and row toggles, held focus, notices, and 
   }
 
   const mounted = await mount(h(Harness))
-  assert.equal(mounted.host.querySelector('[data-plugin-toggle-bundle="@scope/missing"]'), null)
-  assert.equal(mounted.host.querySelector('[data-plugin-toggle-row="dup"]'), null)
-  assert.equal(mounted.host.querySelector('[data-plugin-toggle-row="orphan"]'), null)
+  assert.ok(mounted.host.querySelector('[data-plugin-toggle-bundle="@scope/missing"]') === null)
+  assert.ok(mounted.host.querySelector('[data-plugin-toggle-row="dup"]') === null)
+  assert.ok(mounted.host.querySelector('[data-plugin-toggle-row="orphan"]') === null)
   const offRow = mounted.host.querySelector('[data-plugin-toggle-row="sub"]')!
   assert.equal(offRow.textContent, 'partOff')
-  assert.equal(offRow.querySelector('button'), null)
+  assert.ok(offRow.querySelector('button') === null)
 
   const bundleGroup = mounted.host.querySelector<HTMLSpanElement>('[data-plugin-toggle-bundle="@scope/pkg"]')!
   const bundleSwitch = bundleGroup.querySelector<HTMLButtonElement>('[role="switch"]')!
@@ -430,7 +430,7 @@ test('usePluginSwitches drives bundle and row toggles, held focus, notices, and 
   assert.equal(refreshCount, 1)
   assert.equal(bundleGroup.getAttribute('aria-busy'), 'false')
   assert.ok(window.document.activeElement === bundleSwitch)
-  assert.equal(mounted.host.querySelector('[data-toast]'), null)
+  assert.ok(mounted.host.querySelector('[data-toast]') === null)
 
   await act(async () => { rowSwitch.click() })
   assert.deepEqual(calls, ['bundle:@scope/pkg:false', 'row:entry-1:false'])
@@ -640,7 +640,7 @@ test('registerTabOrder reorders tabs, handles keyboard navigation, and respects 
   const inactiveMounted = await mount(h(registeredAdapter, {
     usePanelInfo: select => select({ activePanelId: 'settings' }),
   }))
-  assert.equal(inactiveMounted.host.querySelector('style'), null)
+  assert.ok(inactiveMounted.host.querySelector('style') === null)
   await inactiveMounted.unmount()
 
   const activeMounted = await mount(h(registeredAdapter, {
@@ -684,7 +684,7 @@ test('registerTabOrder reorders tabs, handles keyboard navigation, and respects 
     const unsupportedMounted = await mount(h(registeredAdapter, {
       usePanelInfo: select => select({ activePanelId: 'plugins' }),
     }))
-    assert.equal(unsupportedMounted.host.querySelector('style'), null)
+    assert.ok(unsupportedMounted.host.querySelector('style') === null)
     await unsupportedMounted.unmount()
   } finally {
     cssMock.supports = prevSupports

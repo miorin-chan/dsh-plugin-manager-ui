@@ -1,4 +1,15 @@
 export {
+  formatChangeFailure,
+  formatErrorDetail,
+  formatManagementError,
+  sanitizeDiagnostic,
+  type DiagnosticChangeResult,
+  type DiagnosticIncompatiblePackage,
+  type DiagnosticManagementError,
+  type DiagnosticPackageResult,
+} from './diagnostic.js'
+
+export {
   beforeInstalled,
   defaultTabOrder,
   registerTabOrder,

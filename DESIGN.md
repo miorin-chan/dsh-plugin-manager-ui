@@ -26,7 +26,8 @@
 | `./search-state` | 无（纯 TS） | `SEARCH_FILTERS`、`SearchFilter`、`SearchState`、`memberState`。 |
 | `./search-evidence` | `react` | `useReasonLabel`、`marked`、`MatchReasons`。 |
 | `./search-filters` | `react` + 外置 primitives | `SearchFilters`、`SEARCH_FILTER_CSS`。 |
-| `.` | 聚合导出 | 重导出上述 7 个子路径的全部公开值与类型。 |
+| `./diagnostic` | 无（纯 TS） | `sanitizeDiagnostic`、`formatManagementError`、`formatChangeFailure`、`formatErrorDetail` 及与 `@deepseek-ai/dsh-plugin-manager` 结构兼容的 `Diagnostic*` 接口。 |
+| `.` | 聚合导出 | 重导出上述 8 个子路径的全部公开值与类型。 |
 
 不提供的能力：不包含插件业务检索索引（如 `createBundleSearch`）、安装/卸载弹窗或宿主配置表单。
 
@@ -39,7 +40,8 @@
   `BundleInfoLike<TEntryId>`、`PluginInfoLike<TEntryId>` 与重载的 `PluginSwitchTranslate` 均按宿主契约建模，
   使消费端可直接传入真实的 `SlotRegistry`、`Context`、
   `remote.pluginManager` 与 `TranslateNS<'pluginManager'>` 而无需 `any` 强转。
-- **纯 TS 子路径零 React**：`./search-match` 与 `./search-state` 不导入 `react`，可供非 React 索引或宿主测试直接复用。
+- **纯 TS 子路径零 React**：`./search-match`、`./search-state` 与 `./diagnostic` 不导入 `react`，
+  可供非 React 索引、诊断格式化或宿主测试直接复用。
 - **焦点击留统一**：`useHeldFocus` 与 `heldFocusCss(selector)` 成为唯一实现，
   `HELD_FOCUS_CSS` 覆盖 `:is(.dsh-atlas-dev-control, .dsh-plugin-switches)`，
   `PLUGIN_SWITCH_CSS` 复用 `heldFocusCss('.dsh-plugin-switches')`。
@@ -57,4 +59,4 @@
 | 页签注册与排序 | `beforeInstalled` 前置页签按优先级注册 `registerTabOrder`；支持重排、`CSS.supports('selector(:has(*))')` 守卫、`ArrowLeft`/`ArrowRight`/`Home`/`End` 循环切换及修饰键放行。 |
 | 开关与焦点击留 | `usePluginSwitches` 在写请求期间禁用开关并将焦点停留在容器上，完成后恢复到原按钮；用户移开焦点时不抢回；并发点击被忽略，`refresh()` 异常会提示 `refreshError`。 |
 | 多语言检索与证据 | `search-match` 覆盖全部 43 条 `featureTerms`（含 `@miorin/dsh-workspace-after-archive` 与 `@miorin/dsh-activity-hub`），正确处理音标剥离、`侧边栏` 折叠映射、汉字拆分与代理对安全截断。 |
-| 类型与产物卫生 | `npm run check` 与 `npm pack --dry-run` 通过；`dist/**/*.d.ts` 无 `@deepseek-ai/`；`dist/search-match.js` 与 `dist/search-state.js` 无 `react` 导入。 |
+| 类型与产物卫生 | `npm run check` 与 `npm pack --dry-run` 通过；`dist/**/*.d.ts` 无 `@deepseek-ai/`；`dist/search-match.js`、`dist/search-state.js` 与 `dist/diagnostic.js` 无 `react` 导入。 |

@@ -31,6 +31,7 @@ npm install --save-dev @miorin/dsh-plugin-manager-ui
 | `@miorin/dsh-plugin-manager-ui/search-state` | None | `SEARCH_FILTERS`, `SearchFilter`, `SearchState`, `memberState`. |
 | `@miorin/dsh-plugin-manager-ui/search-evidence` | `react` | `useReasonLabel`, `marked`, `MatchReasons`, `ReasonLabel`. |
 | `@miorin/dsh-plugin-manager-ui/search-filters` | `react`, primitives | `SearchFilters`, `SEARCH_FILTER_CSS`. |
+| `@miorin/dsh-plugin-manager-ui/diagnostic` | None | `sanitizeDiagnostic`, `formatManagementError`, `formatChangeFailure`, `formatErrorDetail`, and structural `Diagnostic*` interfaces. |
 
 ## Usage
 

@@ -27,6 +27,7 @@ npm install --save-dev @miorin/dsh-plugin-manager-ui
 | `./search-state` | 无 | `SEARCH_FILTERS`、`SearchFilter`、`SearchState`、`memberState`。 |
 | `./search-evidence` | `react` | `useReasonLabel`、`marked`、`MatchReasons`、`ReasonLabel`。 |
 | `./search-filters` | `react`、primitives | `SearchFilters`、`SEARCH_FILTER_CSS`。 |
+| `./diagnostic` | 无 | `sanitizeDiagnostic`、`formatManagementError`、`formatChangeFailure`、`formatErrorDetail` 及结构化 `Diagnostic*` 接口。 |
 
 `PluginSwitchTranslate` 通过重载签名精确约束 `{ name }`、`{ reason }` 与无参文案键，
 `usePluginSwitches<TEntryId>` 兼容品牌化的 `PluginEntryId`，
