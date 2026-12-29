@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.1 — 2026-12-28
+
+- Add the React-free `./diagnostic` subpath exporting `sanitizeDiagnostic`,
+  `formatManagementError`, `formatChangeFailure`, `formatErrorDetail`, and their
+  structural input types (`DiagnosticChangeResult`, `DiagnosticIncompatiblePackage`,
+  `DiagnosticManagementError`, `DiagnosticPackageResult`).
+
 ## 0.1.0
 
 - Extracted shared plugin manager tab ordering (`./tab-order`) and tab registration (`./plugin-tab`)
