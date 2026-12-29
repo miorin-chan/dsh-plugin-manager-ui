@@ -2,12 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.2 — 2026-12-29
+
+- Route retired activity collector search aliases (`@miorin/dsh-approval-inbox`, `@miorin/dsh-question-inbox`,
+  and `@miorin/dsh-background-jobs-sidebar`) to `@miorin/dsh-activity-hub` and its built-in `/background-jobs`,
+  `/approval`, and `/question` subpaths.
+
 ## 0.1.1 — 2026-12-28
 
-- Add the React-free `./diagnostic` subpath exporting `sanitizeDiagnostic`,
-  `formatManagementError`, `formatChangeFailure`, `formatErrorDetail`, and their
-  structural input types (`DiagnosticChangeResult`, `DiagnosticIncompatiblePackage`,
-  `DiagnosticManagementError`, `DiagnosticPackageResult`).
+- Add the React-free `./diagnostic` subpath exporting `sanitizeDiagnostic`, `formatManagementError`,
+  `formatChangeFailure`, `formatErrorDetail`, and their structural input types (`DiagnosticChangeResult`,
+  `DiagnosticIncompatiblePackage`, `DiagnosticManagementError`, `DiagnosticPackageResult`).
 
 ## 0.1.0
 

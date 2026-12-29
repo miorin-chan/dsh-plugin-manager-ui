@@ -168,6 +168,16 @@ test('search-match normalizes, splits Han phrases, maps UTF-16 ranges, and keeps
   assert.ok(afterArchive.some(source => source.key === '归档后新建'))
   const activityHub = aliasesFor('@miorin/dsh-activity-hub')
   assert.ok(activityHub.some(source => source.key === '中控台'))
+  assert.ok(activityHub.some(source => source.key === '审批收件箱'))
+  assert.ok(activityHub.some(source => source.key === '提问收件箱'))
+  assert.ok(activityHub.some(source => source.key === '@miorin/dshapprovalinbox'))
+  assert.ok(activityHub.some(source => source.key === '@miorin/dshquestioninbox'))
+  assert.ok(activityHub.some(source => source.key === '@miorin/dshbackgroundjobssidebar'))
+  assert.ok(aliasesFor('@miorin/dsh-activity-hub/background-jobs').some(source => source.key === '后台进程'))
+  assert.ok(aliasesFor('@miorin/dsh-activity-hub/approval').some(source => source.key === '审批收件箱'))
+  assert.ok(aliasesFor('@miorin/dsh-activity-hub/question').some(source => source.key === '提问收件箱'))
+  assert.deepEqual(aliasesFor('@miorin/dsh-approval-inbox'), [])
+  assert.deepEqual(aliasesFor('@miorin/dsh-background-jobs-sidebar'), [])
   assert.deepEqual(aliasesFor('@miorin/does-not-exist'), [])
 
   const sources = [

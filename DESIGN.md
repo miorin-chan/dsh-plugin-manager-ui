@@ -58,5 +58,5 @@
 | --- | --- |
 | 页签注册与排序 | `beforeInstalled` 前置页签按优先级注册 `registerTabOrder`；支持重排、`CSS.supports('selector(:has(*))')` 守卫、`ArrowLeft`/`ArrowRight`/`Home`/`End` 循环切换及修饰键放行。 |
 | 开关与焦点击留 | `usePluginSwitches` 在写请求期间禁用开关并将焦点停留在容器上，完成后恢复到原按钮；用户移开焦点时不抢回；并发点击被忽略，`refresh()` 异常会提示 `refreshError`。 |
-| 多语言检索与证据 | `search-match` 覆盖全部 43 条 `featureTerms`（含 `@miorin/dsh-workspace-after-archive` 与 `@miorin/dsh-activity-hub`），正确处理音标剥离、`侧边栏` 折叠映射、汉字拆分与代理对安全截断。 |
+| 多语言检索与证据 | `search-match` 覆盖全部 44 条 `featureTerms`（含 `@miorin/dsh-workspace-after-archive`、`@miorin/dsh-activity-hub` 及其 `/background-jobs`、`/approval`、`/question` 子路径与退役包名别名），正确处理音标剥离、`侧边栏` 折叠映射、汉字拆分与代理对安全截断。 |
 | 类型与产物卫生 | `npm run check` 与 `npm pack --dry-run` 通过；`dist/**/*.d.ts` 无 `@deepseek-ai/`；`dist/search-match.js`、`dist/search-state.js` 与 `dist/diagnostic.js` 无 `react` 导入。 |
